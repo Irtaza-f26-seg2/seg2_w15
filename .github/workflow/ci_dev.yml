@@ -25,4 +25,4 @@ jobs:
       - name: Build Docker Image
         run: |
           docker image build --no-cache -t "l1f23bsse0178/seg2app:v01" .
-          docker image ls 
+          docker image ls
