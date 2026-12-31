@@ -7,7 +7,7 @@ jobs:
   build_lint_job:
     runs-on: ubuntu-latest
     steps:
-      - name: clone repo
+      - name: Clone repo
         uses: actions/checkout@v7
       - name: Install Dependencies
         run: npm ci
@@ -16,3 +16,13 @@ jobs:
           npx parcel build "src/index.html" --dist-dir "dist" --public-url "/"
           npx htmlhint "src/*.html"
           npx stylelint "styles/*.css"
+  build_image_job:
+    runs_on: ubuntu-latest
+    needs: "build_lint_job"
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v7
+      - name: Build Docker Image
+        run: |
+          docker image build --no-cache -t "l1f23bsse0178/seg2app:v01" .
+          docker image ls 
